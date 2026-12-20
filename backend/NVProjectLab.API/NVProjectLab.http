@@ -1,0 +1,4 @@
+@base = http://localhost:5080/api
+
+GET {{base}}/Events?PageNumber=1&PageSize=6
+Accept: application/json

@@ -1,0 +1,14 @@
+**
+!NVProjectLab.API/**/*.cs
+!NVProjectLab.API/NVProjectLab.API.csproj
+!NVProjectLab.API/appsettings.json
+!NVProjectLab.Application/**/*.cs
+!NVProjectLab.Application/*.csproj
+!NVProjectLab.Domain/**/*.cs
+!NVProjectLab.Domain/*.csproj
+!NVProjectLab.Infrastructure/**/*.cs
+!NVProjectLab.Infrastructure/*.csproj
+**/obj
+**/bin
+**/.vs
+**/.git

@@ -1,0 +1,38 @@
+name: nvprojectlab
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${NV_SQL_PASSWORD:?Missing database password}
+    volumes:
+      - sql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+  api:
+    image: nvprojectlab-api:local
+    build:
+      context: ./backend
+      dockerfile: NVProjectLab.API/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Database__ApplyMigrations: "true"
+      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=NVProjectLab;User Id=sa;Password=${NV_SQL_PASSWORD:?Missing database password};Encrypt=True;TrustServerCertificate=True"
+      JwtSettings__SecretKey: ${NV_JWT_KEY:?Missing JWT key}
+      AdminSettings__FirstName: Local
+      AdminSettings__LastName: Admin
+      AdminSettings__Email: admin@nvprojectlab.local
+      AdminSettings__Password: ${NV_ADMIN_PASSWORD:?Missing admin password}
+volumes:
+  sql-data:
+
