@@ -37,13 +37,6 @@ NV Bilet tədbir axtarmaq, bilet rezervasiya etmək və rezervasiyaları idarə 
 | [Infrastructure](backend/NVProjectLab.Infrastructure) | DbContext, repository-lər, migration-lar, transaction-lar və ilkin admin hesabı |
 | [Frontend](frontend/nvprojectlab-client) | Azərbaycan dilində istifadəçi və admin interfeysi |
 
-```mermaid
-flowchart LR
-    UI[React] -->|HTTP JSON| API[ASP.NET Core API]
-    API --> Services[Application]
-    Services -->|Repository interfeysləri| Data[Infrastructure]
-    Data -->|EF Core| DB[(SQL Server)]
-```
 
 ### Rezervasiya qaydaları
 
